@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { startLenis, stopLenis } from '../../utils/lenis';
 import { GitPullRequest, CircleDot, Star, GitFork, BookOpen, MapPin, Calendar, Users, Trophy, X, ChevronLeft, ChevronRight, Activity, UserCheck, Code, GitCommit, Flame, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -92,13 +93,13 @@ export default function GithubSection() {
     };
     if (selectedBadgeIndex !== null) {
       window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden'; if ((window as any).lenis) (window as any).lenis.stop();
+      document.body.style.overflow = 'hidden'; stopLenis();
     } else {
-      document.body.style.overflow = 'auto'; if ((window as any).lenis) (window as any).lenis.start();
+      document.body.style.overflow = 'auto'; startLenis();
     }
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'auto'; if ((window as any).lenis) (window as any).lenis.start();
+      document.body.style.overflow = 'auto'; startLenis();
     };
   }, [selectedBadgeIndex]);
 
@@ -112,8 +113,8 @@ export default function GithubSection() {
         }
         const result = await response.json();
         setData(result);
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Failed to fetch data');
       } finally {
         setLoading(false);
       }
@@ -504,7 +505,7 @@ export default function GithubSection() {
                   <GitPullRequest size={20} /> Recent Activity
                 </h3>
                 <div className="flex flex-col gap-5 flex-1">
-                  {[...data.recentPRs.map((pr: any) => ({...pr, type: 'pr'})), ...data.recentIssues.map((issue: any) => ({...issue, type: 'issue'}))]
+                  {[...data.recentPRs.map((pr) => ({...pr, type: 'pr' as const})), ...data.recentIssues.map((issue) => ({...issue, type: 'issue' as const}))]
                     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
                     .slice(0, 3)
                     .map((item, idx) => (

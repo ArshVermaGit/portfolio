@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { createPortal } from 'react-dom';
+import { startLenis, stopLenis } from '../../utils/lenis';
 import { ExternalLink, Trophy, Flame, Code2, CalendarIcon, X, Medal, Activity, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
 
@@ -77,7 +78,7 @@ function parseLeetCodeCalendar(submissionCalendar: string) {
   startDate.setUTCDate(today.getUTCDate() - (39 * 7 + today.getUTCDay()));
 
   const calendar = [];
-  let currentWeek = { contributionDays: [] as any[] };
+  let currentWeek = { contributionDays: [] as { date: string; contributionCount: number }[] };
 
   for (let d = new Date(startDate); d <= today; d.setUTCDate(d.getUTCDate() + 1)) {
     const dateString = d.toISOString().split('T')[0];
@@ -128,14 +129,14 @@ export default function LeetcodeSection() {
   useEffect(() => {
     if (selectedBadgeIndex !== null) {
       document.body.style.overflow = 'hidden';
-      if ((window as any).lenis) (window as any).lenis.stop();
+      stopLenis();
     } else {
       document.body.style.overflow = 'auto';
-      if ((window as any).lenis) (window as any).lenis.start();
+      startLenis();
     }
     return () => {
       document.body.style.overflow = 'auto';
-      if ((window as any).lenis) (window as any).lenis.start();
+      startLenis();
     };
   }, [selectedBadgeIndex]);
 
@@ -149,8 +150,8 @@ export default function LeetcodeSection() {
         }
         const json = await response.json();
         setData(json);
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Failed to fetch data');
       } finally {
         setLoading(false);
       }
@@ -555,7 +556,7 @@ export default function LeetcodeSection() {
                   <div className="flex gap-[3px] md:gap-1">
                     {calendar.map((week, weekIdx) => (
                       <div key={weekIdx} className="flex flex-col gap-[3px] md:gap-1">
-                        {week.contributionDays.map((day: any) => (
+                        {week.contributionDays.map((day) => (
                           <div
                             key={day.date}
                             title={`${day.contributionCount} submissions on ${day.date}`}

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { startLenis, stopLenis } from '../../utils/lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, X, ArrowUpRight, Sparkles, Database, FileText, Quote, List, Globe, Shield, Code, GitBranch } from 'lucide-react';
 
@@ -38,13 +39,15 @@ const publications = [
   }
 ];
 
-function ResearchModal({ pub, onClose }: { pub: any, onClose: () => void }) {
+type Publication = (typeof publications)[number];
+
+function ResearchModal({ pub, onClose }: { pub: Publication, onClose: () => void }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'; 
-    if ((window as any).lenis) (window as any).lenis.stop();
+    stopLenis();
     return () => {
       document.body.style.overflow = 'auto'; 
-      if ((window as any).lenis) (window as any).lenis.start();
+      startLenis();
     };
   }, []);
 
@@ -235,7 +238,7 @@ function ResearchModal({ pub, onClose }: { pub: any, onClose: () => void }) {
   );
 }
 
-function ResearchListItem({ pub, onClick, idx }: { pub: any, onClick: () => void, idx: number }) {
+function ResearchListItem({ pub, onClick, idx }: { pub: Publication, onClick: () => void, idx: number }) {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }} 
@@ -295,14 +298,14 @@ export default function ResearchSection() {
   useEffect(() => {
     if (selectedPubIndex !== null) {
       document.body.style.overflow = 'hidden'; 
-      if ((window as any).lenis) (window as any).lenis.stop();
+      stopLenis();
     } else {
       document.body.style.overflow = 'unset'; 
-      if ((window as any).lenis) (window as any).lenis.start();
+      startLenis();
     }
     return () => {
       document.body.style.overflow = 'unset'; 
-      if ((window as any).lenis) (window as any).lenis.start();
+      startLenis();
     };
   }, [selectedPubIndex]);
 

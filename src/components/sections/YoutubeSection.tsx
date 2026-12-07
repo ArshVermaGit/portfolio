@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Play, Calendar, X, Video, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { startLenis, stopLenis } from '../../utils/lenis';
 
 interface YoutubeFeed {
   url: string;
@@ -54,7 +55,7 @@ export default function YoutubeSection() {
         } else {
           throw new Error('No videos found');
         }
-      } catch (err: any) {
+      } catch (err) {
         console.warn('Falling back to mock YouTube data due to error:', err);
         setData({
           status: 'ok',
@@ -97,14 +98,14 @@ export default function YoutubeSection() {
   useEffect(() => {
     if (selectedVideoIdx !== null) {
       document.body.style.overflow = 'hidden';
-      if ((window as any).lenis) (window as any).lenis.stop();
+      stopLenis();
     } else {
       document.body.style.overflow = 'auto';
-      if ((window as any).lenis) (window as any).lenis.start();
+      startLenis();
     }
     return () => { 
       document.body.style.overflow = 'auto'; 
-      if ((window as any).lenis) (window as any).lenis.start();
+      startLenis();
     };
   }, [selectedVideoIdx]);
 

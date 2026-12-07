@@ -90,7 +90,7 @@ const GITHUB_GRAPHQL_QUERY = `
   }
 `;
 
-function calculateStreaks(weeks) {
+export function calculateStreaks(weeks) {
   let currentStreak = 0;
   let totalActiveDays = 0;
   const today = new Date().toISOString().split('T')[0];
@@ -333,7 +333,7 @@ app.get('/api/youtube', async (req, res) => {
   }
 });
 
-if (process.env.NODE_ENV !== 'production') {
+if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`Server listening on port ${PORT}`);
   });

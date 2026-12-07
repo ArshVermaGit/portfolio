@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { startLenis, stopLenis } from '../../utils/lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Award, ExternalLink, ShieldCheck, X, ChevronLeft, ChevronRight, FileBadge } from 'lucide-react';
 
@@ -42,6 +43,8 @@ const certificates = [
   }
 ];
 
+type Certificate = (typeof certificates)[number];
+
 function CertModal({ 
   cert, 
   onClose, 
@@ -50,7 +53,7 @@ function CertModal({
   hasPrev, 
   hasNext 
 }: { 
-  cert: any, 
+  cert: Certificate, 
   onClose: () => void, 
   onPrev: () => void, 
   onNext: () => void, 
@@ -61,12 +64,12 @@ function CertModal({
   useEffect(() => {
     document.body.style.overflow = 'hidden'; 
     document.documentElement.style.overflow = 'hidden';
-    if ((window as any).lenis) (window as any).lenis.stop();
+    stopLenis();
     
     return () => { 
       document.body.style.overflow = ''; 
       document.documentElement.style.overflow = '';
-      if ((window as any).lenis) (window as any).lenis.start(); 
+      startLenis(); 
     };
   }, []);
 

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { startLenis, stopLenis } from '../../utils/lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Briefcase, X, ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
 
@@ -37,11 +38,11 @@ export default function ExperienceSection() {
 
   useEffect(() => {
     if (certModal !== null || detailsModal !== null) {
-      document.body.style.overflow = 'hidden'; if ((window as any).lenis) (window as any).lenis.stop();
+      document.body.style.overflow = 'hidden'; stopLenis();
     } else {
-      document.body.style.overflow = 'auto'; if ((window as any).lenis) (window as any).lenis.start();
+      document.body.style.overflow = 'auto'; startLenis();
     }
-    return () => { document.body.style.overflow = 'auto'; if ((window as any).lenis) (window as any).lenis.start(); };
+    return () => { document.body.style.overflow = 'auto'; startLenis(); };
   }, [certModal, detailsModal]);
 
   return (
