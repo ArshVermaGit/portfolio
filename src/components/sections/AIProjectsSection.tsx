@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createPortal } from 'react-dom';
+import { startLenis, stopLenis } from '../../utils/lenis';
 import { BrainCircuit, Code, Activity, X, Sparkles, Cpu, ArrowUpRight, Database, Bot, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const aiProjects = [
@@ -71,6 +72,8 @@ const aiProjects = [
   }
 ];
 
+type AIProject = (typeof aiProjects)[number];
+
 function AIProjectModal({ 
   project, 
   onClose,
@@ -79,7 +82,7 @@ function AIProjectModal({
   hasPrev,
   hasNext
 }: { 
-  project: any, 
+  project: AIProject, 
   onClose: () => void,
   onPrev: () => void,
   onNext: () => void,
@@ -92,11 +95,11 @@ function AIProjectModal({
   useEffect(() => {
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
-    if ((window as any).lenis) (window as any).lenis.stop();
+    stopLenis();
     return () => { 
       document.body.style.overflow = ''; 
       document.documentElement.style.overflow = '';
-      if ((window as any).lenis) (window as any).lenis.start();
+      startLenis();
     };
   }, []);
 
@@ -229,7 +232,7 @@ function AIProjectModal({
                  )}
 
                   <div className="flex flex-wrap justify-center gap-8">
-                    {project.screenshots.map((img: any, idx: number) => (
+                    {project.screenshots.map((img: { src: string; alt: string; fallback?: boolean }, idx: number) => (
                       <div key={idx} onClick={() => setSelectedImageIndex(idx)} className="w-full md:w-[calc(50%-1rem)] bg-white border border-[#eee] rounded-[2rem] overflow-hidden group shadow-sm hover:shadow-md transition-shadow cursor-pointer">
                         <div className="aspect-[4/3] bg-white relative overflow-hidden flex items-center justify-center p-6 border-b border-[#eee]">
                          <img 

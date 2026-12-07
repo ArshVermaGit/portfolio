@@ -84,7 +84,12 @@ const row1 = [...techStack[0].skills, ...techStack[6].skills];
 const row2 = [...techStack[1].skills, ...techStack[5].skills];
 const row3 = [...techStack[2].skills, ...techStack[3].skills, ...techStack[4].skills];
 
-const MarqueeRow = ({ items, reverse = false, speed = 40 }: { items: any[], reverse?: boolean, speed?: number }) => {
+interface SkillItem {
+  name: string;
+  icon: string;
+}
+
+const MarqueeRow = ({ items, reverse = false, speed = 40 }: { items: SkillItem[], reverse?: boolean, speed?: number }) => {
   // Multiply items to ensure the marquee never runs out of width
   const duplicatedItems = [...items, ...items, ...items, ...items, ...items, ...items];
   

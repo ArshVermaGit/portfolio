@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { startLenis, stopLenis } from '../../utils/lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Star, ArrowUpRight, Code, Layers, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -49,16 +50,29 @@ const projects = [
   }
 ];
 
-function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: { project: any, onClose: () => void, onPrev: () => void, onNext: () => void, hasPrev: boolean, hasNext: boolean }) {
-  const [data, setData] = useState<any>(null);
+type Project = (typeof projects)[number];
+
+interface RepoMeta {
+  stargazers_count?: number;
+  description?: string;
+  html_url?: string;
+  homepage?: string;
+  license?: {
+    name: string;
+    spdx_id?: string;
+  } | null;
+}
+
+function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: { project: Project, onClose: () => void, onPrev: () => void, onNext: () => void, hasPrev: boolean, hasNext: boolean }) {
+  const [data, setData] = useState<RepoMeta | null>(null);
   const [loading, setLoading] = useState(true);
   const [isImageOpen, setIsImageOpen] = useState(false);
 
   // Prevent body scroll when modal is open
   useEffect(() => {
-    document.body.style.overflow = 'hidden'; if ((window as any).lenis) (window as any).lenis.stop();
+    document.body.style.overflow = 'hidden'; stopLenis();
     return () => {
-      document.body.style.overflow = 'auto'; if ((window as any).lenis) (window as any).lenis.start();
+      document.body.style.overflow = 'auto'; startLenis();
     };
   }, []);
 
@@ -130,9 +144,9 @@ function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: { 
                  <div className="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-[10px] md:text-xs font-black tracking-widest uppercase border border-emerald-100 flex items-center gap-1.5 shrink-0">
                    <Layers className="w-3 h-3 md:w-4 md:h-4" /> Web Application
                  </div>
-                 {data?.stargazers_count > 0 && (
+                 {(data?.stargazers_count ?? 0) > 0 && (
                    <div className="px-3 py-1 bg-amber-50 text-amber-600 rounded-full text-[10px] md:text-xs font-black tracking-widest uppercase border border-amber-100 flex items-center gap-1.5 shrink-0">
-                     <Star className="w-3 h-3 md:w-4 md:h-4 fill-amber-500" /> {data.stargazers_count} Stars
+                     <Star className="w-3 h-3 md:w-4 md:h-4 fill-amber-500" /> {data?.stargazers_count} Stars
                    </div>
                  )}
                </div>
@@ -288,8 +302,8 @@ function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: { 
   );
 }
 
-function ProjectListItem({ project, onClick, idx }: { project: any, onClick: () => void, idx: number }) {
-  const [data, setData] = useState<any>(null);
+function ProjectListItem({ project, onClick, idx }: { project: Project, onClick: () => void, idx: number }) {
+  const [data, setData] = useState<RepoMeta | null>(null);
 
   useEffect(() => {
     async function fetchRepo() {
@@ -299,7 +313,9 @@ function ProjectListItem({ project, onClick, idx }: { project: any, onClick: () 
           const json = await res.json();
           setData(json);
         }
-      } catch (err) {}
+      } catch (err) {
+        console.error(err);
+      }
     }
     fetchRepo();
   }, [project.repo]);
@@ -343,9 +359,9 @@ function ProjectListItem({ project, onClick, idx }: { project: any, onClick: () 
          <div className="flex-1 p-8 md:p-10 flex flex-col relative z-10 bg-white">
            <div className="flex items-start justify-between gap-4 mb-4">
               <h3 className="text-3xl font-black text-[#111] tracking-tight group-hover:text-blue-600 transition-colors line-clamp-1">{project.title}</h3>
-              {data?.stargazers_count > 0 && (
+              {(data?.stargazers_count ?? 0) > 0 && (
                 <div className="flex items-center gap-1 shrink-0 px-3 py-1.5 bg-[#fffbf0] border border-[#fde68a] text-[#d97706] rounded-xl text-[11px] font-bold shadow-sm">
-                   <Star size={12} className="fill-[#d97706]" /> {data.stargazers_count}
+                   <Star size={12} className="fill-[#d97706]" /> {data?.stargazers_count}
                 </div>
               )}
            </div>
@@ -380,12 +396,12 @@ export default function ProjectsSection() {
   // Lock body scroll when modal is open
   useEffect(() => {
     if (selectedProjectIndex !== null) {
-      document.body.style.overflow = 'hidden'; if ((window as any).lenis) (window as any).lenis.stop();
+      document.body.style.overflow = 'hidden'; stopLenis();
     } else {
-      document.body.style.overflow = 'unset'; if ((window as any).lenis) (window as any).lenis.start();
+      document.body.style.overflow = 'unset'; startLenis();
     }
     return () => {
-      document.body.style.overflow = 'unset'; if ((window as any).lenis) (window as any).lenis.start();
+      document.body.style.overflow = 'unset'; startLenis();
     };
   }, [selectedProjectIndex]);
 

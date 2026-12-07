@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GitPullRequest, Building2, BookOpen, ShieldCheck, X, ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
 import { createPortal } from 'react-dom';
+import { startLenis, stopLenis } from '../../utils/lenis';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -74,11 +75,11 @@ export default function OpenSourceSection() {
 
   useEffect(() => {
     if (modalState !== null) {
-      document.body.style.overflow = 'hidden'; if ((window as any).lenis) (window as any).lenis.stop();
+      document.body.style.overflow = 'hidden'; stopLenis();
     } else {
-      document.body.style.overflow = 'auto'; if ((window as any).lenis) (window as any).lenis.start();
+      document.body.style.overflow = 'auto'; startLenis();
     }
-    return () => { document.body.style.overflow = 'auto'; if ((window as any).lenis) (window as any).lenis.start(); };
+    return () => { document.body.style.overflow = 'auto'; startLenis(); };
   }, [modalState]);
 
   useEffect(() => {

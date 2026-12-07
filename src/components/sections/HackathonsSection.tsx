@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { startLenis, stopLenis } from '../../utils/lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trophy, X, Calendar, Award, Code, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -74,8 +75,8 @@ function HackathonModal({
   hasNext: boolean
 }) {
   useEffect(() => {
-    document.body.style.overflow = 'hidden'; if ((window as any).lenis) (window as any).lenis.stop();
-    return () => { document.body.style.overflow = 'auto'; if ((window as any).lenis) (window as any).lenis.start(); };
+    document.body.style.overflow = 'hidden'; stopLenis();
+    return () => { document.body.style.overflow = 'auto'; startLenis(); };
   }, []);
 
   return createPortal(

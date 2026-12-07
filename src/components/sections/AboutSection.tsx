@@ -1,7 +1,8 @@
 import { ArrowUpRight, User } from 'lucide-react';
 import { motion } from 'framer-motion';
+import type { RefObject } from 'react';
 
-export default function AboutSection({ imageRef }: { imageRef: any }) {
+export default function AboutSection({ imageRef }: { imageRef: RefObject<HTMLDivElement | null> }) {
   return (
     <section id="about" className="py-32 px-6 bg-transparent text-[#111111] relative overflow-hidden isolate">
       <div className="max-w-[1280px] mx-auto">

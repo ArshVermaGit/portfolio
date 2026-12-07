@@ -4,15 +4,19 @@ import react from '@vitejs/plugin-react'
 import { visualizer } from 'rollup-plugin-visualizer'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
-    visualizer({
-      filename: 'bundle-analysis.html',
-      open: false,
-      gzipSize: true,
-      brotliSize: true,
-    })
+    ...(mode === 'analyze'
+      ? [
+          visualizer({
+            filename: 'bundle-analysis.html',
+            open: false,
+            gzipSize: true,
+            brotliSize: true,
+          }),
+        ]
+      : []),
   ],
   server: {
     proxy: {
@@ -23,4 +27,4 @@ export default defineConfig({
     globals: true,
     environment: 'node',
   }
-})
+}))

@@ -1,17 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { Download, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { startLenis, stopLenis } from '../../utils/lenis';
 
 function ResumeModal({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'; 
     document.documentElement.style.overflow = 'hidden';
-    if ((window as any).lenis) (window as any).lenis.stop();
+    stopLenis();
     return () => { 
       document.body.style.overflow = ''; 
       document.documentElement.style.overflow = '';
-      if ((window as any).lenis) (window as any).lenis.start(); 
+      startLenis(); 
     };
   }, []);
 
@@ -50,7 +51,7 @@ function ResumeModal({ onClose }: { onClose: () => void }) {
   );
 }
 
-export default function HeroSection({ imageRef }: { imageRef: any }) {
+export default function HeroSection({ imageRef }: { imageRef: RefObject<HTMLDivElement | null> }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
