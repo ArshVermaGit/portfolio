@@ -22,6 +22,7 @@ import YoutubeSection from './components/sections/YoutubeSection'
 import CodingProfilesSection from './components/sections/CodingProfilesSection'
 import ContactSection from './components/sections/ContactSection'
 import SupportSection from './components/sections/SupportSection'
+import ImageWithFallback from './components/common/ImageWithFallback'
 
 export default function App() {
   // Initialize Lenis smooth scroll
@@ -139,8 +140,9 @@ export default function App() {
           style={{ top, left, width, height, willChange: "top, left, width, height" }}
         >
           {/* Profile image with blurred bottom edge blending into background */}
-          <img 
+          <ImageWithFallback 
             src="/hero/profile-photo.png"
+            fallbackVariant="logo"
             className="relative z-10 w-full h-full object-cover"
             style={{
               maskImage: 'linear-gradient(to bottom, black 60%, transparent 100%)',

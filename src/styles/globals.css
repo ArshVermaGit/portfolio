@@ -158,39 +158,41 @@ body::before {
 }
 
 /* LIQUID GLASS CARD FOR LAYOUT BOXES (Mature 3D Pop) */
-.glassCard {
-  position: relative;
-  background: rgba(255, 255, 255, 0.4) !important;
-  border: 1px solid rgba(255, 255, 255, 0.6) !important;
-  border-top: 1px solid rgba(255, 255, 255, 1) !important;
-  isolation: isolate;
-  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.05), inset 0 2px 5px rgba(255, 255, 255, 0.5) !important;
-  transition: box-shadow 0.4s ease;
-}
+@layer components {
+  .glassCard {
+    position: relative;
+    background: rgba(255, 255, 255, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-top: 1px solid rgba(255, 255, 255, 1) !important;
+    isolation: isolate;
+    box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.05), inset 0 2px 5px rgba(255, 255, 255, 0.5) !important;
+    transition: box-shadow 0.4s ease;
+  }
 
-.glassCard:hover {
-  box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.15), 0 10px 20px rgba(0, 0, 0, 0.05), inset 0 2px 5px rgba(255, 255, 255, 0.8) !important;
-}
+  .glassCard:hover {
+    box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.15), 0 10px 20px rgba(0, 0, 0, 0.05), inset 0 2px 5px rgba(255, 255, 255, 0.8) !important;
+  }
 
-.glassCard::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    border-radius: inherit;
-    background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
-    pointer-events: none;
-}
+  .glassCard::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+  }
 
-.glassCard::after {
-    content: '';
-    position: absolute;
-    z-index: -3;
-    inset: 0;
-    border-radius: inherit;
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    pointer-events: none;
+  .glassCard::after {
+      content: '';
+      position: absolute;
+      z-index: -3;
+      inset: 0;
+      border-radius: inherit;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      pointer-events: none;
+  }
 }
 
 /* AMBIENT BACKGROUND ANIMATIONS */

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { startLenis, stopLenis } from '../../utils/lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, X, ArrowUpRight, Sparkles, Database, FileText, Quote, List, Globe, Shield, Code, GitBranch } from 'lucide-react';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 const publications = [
   {
@@ -78,7 +79,7 @@ function ResearchModal({ pub, onClose }: { pub: Publication, onClose: () => void
               className="w-[180px] md:w-[280px] aspect-[1/1.4] bg-white rounded-lg shadow-[0_30px_60px_rgba(0,0,0,0.15),0_10px_20px_rgba(0,0,0,0.05)] border border-[#eaeaea] relative z-10 overflow-hidden group hover:rotate-0 hover:scale-105 hover:-translate-y-4 transition-all duration-700 ease-out cursor-pointer"
             >
               <div className="absolute inset-0 pointer-events-none overflow-hidden bg-white">
-                <img src="/research/research-paper.png" alt="Research Paper Preview" className="w-full h-full object-cover object-top pointer-events-none" />
+                <ImageWithFallback src="/research/research-paper.png" alt="Research Paper Preview" fallbackVariant="media" fallbackClassName="min-h-0" className="w-full h-full object-cover object-top pointer-events-none" />
                 <div className="absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-black/5 to-transparent pointer-events-none"></div>
                 <div className="absolute inset-0 shadow-[inset_0_0_10px_rgba(0,0,0,0.02)] pointer-events-none" />
               </div>
@@ -260,7 +261,7 @@ function ResearchListItem({ pub, onClick, idx }: { pub: Publication, onClick: ()
 
          {/* PDF Paper Preview Wrapper */}
          <div className="w-full h-full relative bg-white rounded-xl shadow-[0_5px_15px_rgba(0,0,0,0.06)] overflow-hidden group-hover:shadow-[0_15px_35px_rgba(37,99,235,0.15)] group-hover:-translate-y-2 group-hover:scale-[1.03] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border border-[#f0f0f0]">
-           <img src="/research/research-paper.png" alt="Research Paper Preview" className="w-full h-full object-cover object-top opacity-95 group-hover:opacity-100 transition-opacity" />
+           <ImageWithFallback src="/research/research-paper.png" alt="Research Paper Preview" fallbackVariant="media" fallbackClassName="min-h-0" className="w-full h-full object-cover object-top opacity-95 group-hover:opacity-100 transition-opacity" />
            <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
          </div>
        </div>
@@ -349,7 +350,7 @@ export default function ResearchSection() {
               <div className="relative mb-6">
                 <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 to-indigo-500 rounded-full animate-spin-slow opacity-20 blur-md"></div>
                 <div className="w-32 h-32 md:w-36 md:h-36 rounded-full overflow-hidden border-[4px] border-white shadow-xl relative z-10 bg-white">
-                  <img src="https://github.com/ArshVermaGit.png" alt="Arsh Verma" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="https://github.com/ArshVermaGit.png" alt="Arsh Verma" fallbackVariant="logo" className="w-full h-full object-cover" />
                 </div>
               </div>
               

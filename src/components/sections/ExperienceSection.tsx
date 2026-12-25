@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { startLenis, stopLenis } from '../../utils/lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Briefcase, X, ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 export default function ExperienceSection() {
   const experiences = [
@@ -79,7 +80,7 @@ export default function ExperienceSection() {
               >
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 relative z-10 flex-1 w-full">
                   <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 shrink-0 bg-white rounded-2xl flex items-center justify-center overflow-hidden border border-[#eee] shadow-sm group-hover:border-[#14b8a6] group-hover:scale-110 transition-all duration-500 p-2">
-                    <img src={exp.logo} alt={exp.organisation} className="w-full h-full object-contain rounded-xl" />
+                    <ImageWithFallback src={exp.logo} alt={exp.organisation} fallbackVariant="logo" className="w-full h-full object-contain rounded-xl" />
                   </div>
                   
                   <div className="flex-1 w-full">
@@ -107,7 +108,7 @@ export default function ExperienceSection() {
                             setCertModal({ expId: exp.id, index: certIdx });
                           }}
                         >
-                          <img src={cert.src} className="h-12 md:h-16 drop-shadow-sm rounded-lg object-contain group-hover/cert:scale-[1.03] transition-transform duration-300" alt={cert.alt} />
+                          <ImageWithFallback src={cert.src} fallbackVariant="logo" className="h-12 md:h-16 drop-shadow-sm rounded-lg object-contain group-hover/cert:scale-[1.03] transition-transform duration-300" alt={cert.alt} />
                         </div>
                       ))}
                     </div>
@@ -159,7 +160,7 @@ export default function ExperienceSection() {
                     {/* Top Header Section */}
                     <div className="px-6 py-12 md:px-16 md:py-16 flex flex-col items-center justify-center border-b border-[#eee] bg-white text-center">
                       <div className="w-32 h-32 sm:w-48 sm:h-48 md:w-56 md:h-56 mb-6 md:mb-8 relative rounded-2xl overflow-hidden shadow-sm border border-[#eee] bg-white shrink-0 p-4 md:p-6">
-                        <img src={currentExp.logo} alt={currentExp.organisation} className="w-full h-full object-contain" />
+                        <ImageWithFallback src={currentExp.logo} alt={currentExp.organisation} fallbackVariant="logo" className="w-full h-full object-contain" />
                       </div>
                       
                       <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-4 md:mb-6">
@@ -223,7 +224,7 @@ export default function ExperienceSection() {
                                   className="bg-white p-4 md:p-6 border border-[#eee] rounded-[2rem] overflow-hidden group shadow-sm flex flex-col items-center justify-center cursor-pointer hover:border-[#14b8a6]/40 hover:shadow-md transition-all duration-300"
                                   onClick={() => setCertModal({ expId: currentExp.id, index: certIdx })}
                                 >
-                                  <img src={cert.src} alt={cert.alt} className="w-full h-auto max-h-[300px] object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-500 mb-4" />
+                                  <ImageWithFallback src={cert.src} alt={cert.alt} fallbackVariant="certificate" fallbackClassName="min-h-[180px] md:min-h-[220px] mb-4" className="w-full h-auto max-h-[300px] object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-500 mb-4" />
                                   <h4 className="text-lg font-bold text-[#111] text-center mb-1 group-hover:text-[#14b8a6] transition-colors">{cert.title}</h4>
                                   <p className="text-sm text-[#666] text-center line-clamp-2">{cert.description}</p>
                                 </div>
@@ -306,9 +307,11 @@ export default function ExperienceSection() {
                     <X className="w-5 h-5 md:w-6 md:h-6" strokeWidth={2.5} />
                   </button>
                   <div data-lenis-prevent="true" className="w-full h-full p-6 md:p-12 overflow-y-auto overscroll-contain no-scrollbar flex flex-col items-center">
-                    <img 
+                    <ImageWithFallback 
                       src={currentCert.src} 
                       alt={currentCert.alt} 
+                      fallbackVariant="certificate"
+                      fallbackClassName="mb-6 md:mb-8"
                       className="w-full h-[40vh] md:h-[58vh] object-contain mb-6 md:mb-8 drop-shadow-xl" 
                     />
                     <h3 className="text-2xl md:text-3xl font-black tracking-tight text-[#111] mb-3 text-center">

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Mail, Send, Globe } from 'lucide-react';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.95, y: 30 },
@@ -56,7 +57,7 @@ export default function ContactSection() {
               <div className="h-[100px] w-full relative bg-cover bg-center" style={{ backgroundImage: "url('/socials/linkedin-banner.jpeg')" }}>
                 <div className="absolute inset-0 bg-black/10"></div>
                 <div className="absolute -bottom-10 left-6 w-20 h-20 rounded-full border-[4px] border-white bg-white overflow-hidden shadow-sm">
-                  <img src="/socials/linkedin-profile.jpeg" alt="Arsh Verma" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="/socials/linkedin-profile.jpeg" alt="Arsh Verma" fallbackVariant="logo" className="w-full h-full object-cover" />
                 </div>
               </div>
               <div className="pt-12 px-5 sm:px-6 pb-5 sm:pb-6 flex flex-col flex-1">
@@ -69,7 +70,7 @@ export default function ContactSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" alt="LinkedIn" className="w-4 h-4" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" alt="LinkedIn" fallbackVariant="icon" className="w-4 h-4" />
               LinkedIn
             </p>
           </motion.div>
@@ -82,9 +83,9 @@ export default function ContactSection() {
               className="group relative flex flex-col bg-[#0d1117] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:shadow-[0_30px_60px_rgba(0,0,0,0.25)] transition-shadow duration-500 border border-[#30363d] text-white flex-1"
             >
               <div className="pt-8 px-5 sm:px-6 pb-5 sm:pb-6 flex flex-col flex-1 items-center text-center">
-                <img src="https://skillicons.dev/icons?i=github" className="absolute top-5 right-5 w-6 h-6 opacity-50 grayscale group-hover:grayscale-0 transition-all" />
+                <ImageWithFallback src="https://skillicons.dev/icons?i=github" alt="GitHub" fallbackVariant="icon" className="absolute top-5 right-5 w-6 h-6 opacity-50 grayscale group-hover:grayscale-0 transition-all" />
                 <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-[4px] border-[#30363d] shadow-sm">
-                  <img src={defaultPfp} alt="GitHub" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={defaultPfp} alt="GitHub" fallbackVariant="logo" className="w-full h-full object-cover" />
                 </div>
                 <h3 className="text-lg font-bold leading-tight">Arsh Verma</h3>
                 <p className="text-sm text-[#8b949e] mb-3">ArshVermaGit</p>
@@ -95,7 +96,7 @@ export default function ContactSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" alt="GitHub" className="w-4 h-4 object-contain" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" alt="GitHub" fallbackVariant="icon" className="w-4 h-4 object-contain" />
               GitHub
             </p>
           </motion.div>
@@ -110,7 +111,7 @@ export default function ContactSection() {
               <div className="h-[100px] w-full relative bg-cover bg-center" style={{ backgroundImage: "url('/socials/x-banner.jpg')" }}>
                 <div className="absolute inset-0 bg-black/20"></div>
                 <div className="absolute -bottom-10 left-6 w-20 h-20 rounded-full border-[4px] border-black bg-black overflow-hidden shadow-sm">
-                  <img src="/socials/x-profile.jpeg" alt="Arsh Verma" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="/socials/x-profile.jpeg" alt="Arsh Verma" fallbackVariant="logo" className="w-full h-full object-cover" />
                 </div>
               </div>
               <div className="pt-12 px-5 sm:px-6 pb-5 sm:pb-6 flex flex-col flex-1">
@@ -119,7 +120,7 @@ export default function ContactSection() {
                     <h3 className="text-lg font-bold leading-tight">Arsh Verma</h3>
                     <p className="text-sm text-[#888888]">@TheArshVerma</p>
                   </div>
-                  <img src="https://skillicons.dev/icons?i=twitter" className="w-5 h-5 grayscale opacity-50 mt-1" />
+                  <ImageWithFallback src="https://skillicons.dev/icons?i=twitter" alt="X" fallbackVariant="icon" className="w-5 h-5 grayscale opacity-50 mt-1" />
                 </div>
                 <p className="text-xs text-[#cccccc] mb-3 line-clamp-2">Building scalable software and exploring AI.</p>
                 <p className="text-xs font-medium text-[#888888] mb-4"><span className="text-white font-semibold">342</span> Following &nbsp; <span className="text-white font-semibold">1,245</span> Followers</p>
@@ -129,7 +130,7 @@ export default function ContactSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg" alt="X" className="w-3.5 h-3.5 object-contain" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg" alt="X" fallbackVariant="icon" className="w-3.5 h-3.5 object-contain" />
               X (Twitter)
             </p>
           </motion.div>
@@ -144,7 +145,7 @@ export default function ContactSection() {
               <div className="h-[100px] w-full relative bg-cover bg-center" style={{ backgroundImage: "url('/socials/discord-banner.jpg')" }}>
                 <div className="absolute inset-0 bg-black/10"></div>
                 <div className="absolute -bottom-10 left-6 w-20 h-20 rounded-full border-[4px] border-[#2b2d31] bg-[#2b2d31] relative">
-                  <img src="/socials/discord-profile.jpg" alt="Arsh Verma" className="w-full h-full object-cover rounded-full" />
+                  <ImageWithFallback src="/socials/discord-profile.jpg" alt="Arsh Verma" fallbackVariant="logo" className="w-full h-full object-cover rounded-full" />
                   <div className="absolute bottom-0 right-0 w-5 h-5 bg-[#23a559] border-[4px] border-[#2b2d31] rounded-full"></div>
                 </div>
               </div>
@@ -164,7 +165,7 @@ export default function ContactSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/fr/4/4f/Discord_Logo_sans_texte.svg" alt="Discord" className="w-4 h-4 object-contain" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/fr/4/4f/Discord_Logo_sans_texte.svg" alt="Discord" fallbackVariant="icon" className="w-4 h-4 object-contain" />
               Discord
             </p>
           </motion.div>
@@ -179,7 +180,7 @@ export default function ContactSection() {
               <div className="h-[100px] w-full relative bg-cover bg-center" style={{ backgroundImage: "url('/socials/youtube-banner.jpg')" }}>
                 <div className="absolute inset-0 bg-black/20"></div>
                 <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full border-[4px] border-white bg-white overflow-hidden shadow-sm">
-                  <img src="/socials/youtube-profile.jpeg" alt="Arsh Creates" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="/socials/youtube-profile.jpeg" alt="Arsh Creates" fallbackVariant="logo" className="w-full h-full object-cover" />
                 </div>
               </div>
               <div className="pt-12 px-5 sm:px-6 pb-5 sm:pb-6 flex flex-col flex-1 text-center">
@@ -192,7 +193,7 @@ export default function ContactSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" className="w-4 h-4 object-contain" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" fallbackVariant="icon" className="w-4 h-4 object-contain" />
               YouTube
             </p>
           </motion.div>
@@ -207,7 +208,7 @@ export default function ContactSection() {
               <div className="pt-8 px-5 sm:px-6 pb-5 sm:pb-6 flex flex-col flex-1 items-center text-center relative">
                 <div className="absolute top-5 right-5 bg-black text-white text-[10px] font-black px-2 py-1 rounded">DEV</div>
                 <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                  <img src={defaultPfp} alt="Arsh" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={defaultPfp} alt="Arsh" fallbackVariant="logo" className="w-full h-full object-cover" />
                 </div>
                 <h3 className="text-lg font-black text-[#111111] leading-tight font-mono">Arsh Verma</h3>
                 <p className="text-sm text-[#666666] mb-3 font-mono">@arshvermadev</p>
@@ -252,7 +253,7 @@ export default function ContactSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" alt="Gmail" className="w-4 h-4 object-contain" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" alt="Gmail" fallbackVariant="icon" className="w-4 h-4 object-contain" />
               Gmail
             </p>
           </motion.div>
@@ -266,7 +267,7 @@ export default function ContactSection() {
             >
               <div className="bg-[#075E54] px-5 py-4 flex items-center gap-3 text-white shrink-0 z-10 relative shadow-sm">
                 <div className="w-10 h-10 rounded-full bg-white overflow-hidden shrink-0">
-                  <img src="/socials/whatsapp-profile.png" alt="Arsh" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="/socials/whatsapp-profile.png" alt="Arsh" fallbackVariant="logo" className="w-full h-full object-cover" />
                 </div>
                 <div className="overflow-hidden">
                   <h3 className="text-base font-bold leading-tight truncate">Arsh Verma</h3>
@@ -287,7 +288,7 @@ export default function ContactSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" className="w-4 h-4 object-contain" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" fallbackVariant="icon" className="w-4 h-4 object-contain" />
               WhatsApp
             </p>
           </motion.div>
@@ -302,7 +303,7 @@ export default function ContactSection() {
               <div className="pt-8 px-5 sm:px-6 pb-5 sm:pb-6 flex flex-col flex-1 items-center justify-center text-center">
                 <div className="w-20 h-20 rounded-full p-[3px] bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] mb-4">
                   <div className="w-full h-full rounded-full border-[3px] border-white overflow-hidden bg-white">
-                    <img src="/socials/instagram-profile.jpeg" alt="Arsh" className="w-full h-full object-cover" />
+                    <ImageWithFallback src="/socials/instagram-profile.jpeg" alt="Arsh" fallbackVariant="logo" className="w-full h-full object-cover" />
                   </div>
                 </div>
                 <h3 className="text-lg font-bold text-[#111111] leading-tight">idc.arsh</h3>
@@ -319,7 +320,7 @@ export default function ContactSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" className="w-4 h-4 object-contain" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" fallbackVariant="icon" className="w-4 h-4 object-contain" />
               Instagram
             </p>
           </motion.div>

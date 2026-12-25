@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { startLenis, stopLenis } from '../../utils/lenis';
 import { ExternalLink, Trophy, Flame, Code2, CalendarIcon, X, Medal, Activity, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 interface AllQuestionsCount {
   difficulty: string;
@@ -301,7 +302,7 @@ export default function LeetcodeSection() {
             className="text-5xl md:text-8xl font-black tracking-tighter mb-16 text-[#111111] flex flex-col items-center justify-center text-center"
           >
             <div className="flex items-center justify-center gap-4 md:gap-6">
-              <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="LeetCode" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform -rotate-3" />
+              <ImageWithFallback src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="LeetCode" fallbackVariant="icon" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform -rotate-3" />
               LeetCode
             </div>
             <span className="text-xl md:text-2xl text-[#888888] font-medium tracking-tight mt-6">My competitive programming journey.</span>
@@ -360,7 +361,7 @@ export default function LeetcodeSection() {
           className="text-5xl md:text-8xl font-black tracking-tighter mb-16 text-[#111111] flex flex-col items-center justify-center text-center"
         >
           <div className="flex items-center justify-center gap-4 md:gap-6">
-            <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="LeetCode" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform -rotate-3" />
+            <ImageWithFallback src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="LeetCode" fallbackVariant="icon" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform -rotate-3" />
             LeetCode
           </div>
           <span className="text-xl md:text-2xl text-[#888888] font-medium tracking-tight mt-6">My competitive programming journey.</span>
@@ -375,7 +376,7 @@ export default function LeetcodeSection() {
             whileHover={{ y: -8, scale: 1.02, transition: { type: "spring", bounce: 0.5 } }}
           >
             <div className="w-20 h-20 rounded-[1rem] border-2 border-white shadow-sm overflow-hidden mb-4">
-              <img src={matchedUser.profile.userAvatar || "https://github.com/ArshVermaGit.png"} alt={matchedUser.profile.realName || "Arsh Verma"} className="w-full h-full object-cover" />
+              <ImageWithFallback src={matchedUser.profile.userAvatar || "https://github.com/ArshVermaGit.png"} alt={matchedUser.profile.realName || "Arsh Verma"} fallbackVariant="logo" className="w-full h-full object-cover" />
             </div>
             
             <h3 className="text-2xl font-black text-[#111] tracking-tight mb-0.5">{matchedUser.profile.realName || "Arsh Verma"}</h3>
@@ -492,7 +493,7 @@ export default function LeetcodeSection() {
             <div className="flex-1 grid grid-cols-3 md:grid-cols-6 gap-4 xl:gap-6 w-full items-center place-items-center mt-4">
                {leetcodeBadges.slice(0, 6).map((badge, idx) => (
                   <div key={idx} className="relative group glassCard border border-[#eaeaea] p-4 rounded-[1.5rem] hover:bg-white hover:border-[#ddd] transition-all duration-300 hover:-translate-y-2 hover:shadow-lg cursor-pointer aspect-square flex items-center justify-center w-full max-w-[130px]" onClick={() => setSelectedBadgeIndex(idx)}>
-                    <img src={`/Leetcode/${badge.img}`} alt={badge.name} className="w-[90%] h-[90%] object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300" />
+                    <ImageWithFallback src={`/Leetcode/${badge.img}`} alt={badge.name} fallbackVariant="logo" className="w-[90%] h-[90%] object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300" />
                   </div>
                ))}
             </div>
@@ -668,9 +669,11 @@ export default function LeetcodeSection() {
                 </button>
 
                 <div data-lenis-prevent="true" className="w-full h-full p-8 md:p-10 overflow-y-auto overscroll-contain no-scrollbar flex flex-col items-center">
-                  <img 
+                  <ImageWithFallback 
                     src={`/Leetcode/${leetcodeBadges[selectedBadgeIndex].img}`} 
                     alt={leetcodeBadges[selectedBadgeIndex].name} 
+                    fallbackVariant="media"
+                    fallbackClassName="w-32 h-32 md:w-48 md:h-48 min-h-0 mb-4 md:mb-6"
                     className="w-32 h-32 md:w-48 md:h-48 object-contain mb-4 md:mb-6 drop-shadow-xl"
                   />
                   <h3 className="text-xl md:text-2xl font-black tracking-tight text-[#111] text-center">{leetcodeBadges[selectedBadgeIndex].name}</h3>

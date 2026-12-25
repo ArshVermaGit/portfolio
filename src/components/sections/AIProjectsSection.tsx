@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createPortal } from 'react-dom';
 import { startLenis, stopLenis } from '../../utils/lenis';
+import ImageWithFallback from '../common/ImageWithFallback';
 import { BrainCircuit, Code, Activity, X, Sparkles, Cpu, ArrowUpRight, Database, Bot, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const aiProjects = [
@@ -139,7 +140,7 @@ function AIProjectModal({
           {/* Top Section: Meta Info & Logo */}
           <div className="px-6 py-12 md:px-16 md:py-16 flex flex-col items-center justify-center border-b border-[#eee] bg-white text-center">
              <div className="w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 mb-6 md:mb-8 relative shrink-0">
-                <img src={project.logo} alt={project.title} className="w-full h-full object-contain drop-shadow-sm" />
+                <ImageWithFallback src={project.logo} alt={project.title} fallbackVariant="logo" className="w-full h-full object-contain drop-shadow-sm" />
              </div>
              
              <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-4 md:mb-6">
@@ -155,7 +156,7 @@ function AIProjectModal({
 
              <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 md:gap-4 mt-8 md:mt-10 w-full md:w-auto">
                <a href={project.githubUrl} target="_blank" rel="noreferrer" className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 bg-[#f4f4f5] text-[#111] border border-[#e4e4e7] rounded-xl font-bold flex items-center justify-center gap-3 hover:bg-[#e4e4e7] transition-all shadow-sm hover:shadow-md hover:-translate-y-1 text-base md:text-lg">
-                 <img src="https://skillicons.dev/icons?i=github" className="w-5 h-5" alt="Github" /> Repository
+                 <ImageWithFallback src="https://skillicons.dev/icons?i=github" fallbackVariant="icon" className="w-5 h-5" alt="Github" /> Repository
                </a>
                <a href={project.kaggleUrl} target="_blank" rel="noreferrer" className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 bg-[#111] text-white rounded-xl font-bold flex items-center justify-center gap-3 hover:bg-black transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 text-base md:text-lg">
                  <Database className="w-5 h-5 md:w-6 md:h-6" /> Kaggle Weights
@@ -235,16 +236,11 @@ function AIProjectModal({
                     {project.screenshots.map((img: { src: string; alt: string; fallback?: boolean }, idx: number) => (
                       <div key={idx} onClick={() => setSelectedImageIndex(idx)} className="w-full md:w-[calc(50%-1rem)] bg-white border border-[#eee] rounded-[2rem] overflow-hidden group shadow-sm hover:shadow-md transition-shadow cursor-pointer">
                         <div className="aspect-[4/3] bg-white relative overflow-hidden flex items-center justify-center p-6 border-b border-[#eee]">
-                         <img 
+                         <ImageWithFallback 
                            src={img.src} 
                            alt={img.alt} 
+                           fallbackVariant="media"
                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" 
-                           onError={(e) => {
-                             e.currentTarget.style.display = 'none';
-                             if (img.fallback) {
-                               e.currentTarget.parentElement!.innerHTML = `<div class="text-[#ccc] font-bold text-sm uppercase tracking-widest flex flex-col items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-image"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Image Unavailable</div>`;
-                             }
-                           }}
                          />
                        </div>
                        <div className="p-6 bg-white text-center">
@@ -304,7 +300,7 @@ function AIProjectModal({
               initial={{ scale: 0.9, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 30 }} transition={{ type: "spring", bounce: 0.35, duration: 0.6 }}
               className="w-full max-w-5xl aspect-video glassCard border border-[#eaeaea] rounded-[2rem] shadow-2xl relative flex flex-col items-center justify-center bg-white/90 overflow-hidden"
             >
-              <img src={project.screenshots[selectedImageIndex].src} className="w-full h-full object-contain p-2 md:p-6" alt={project.screenshots[selectedImageIndex].alt} />
+              <ImageWithFallback src={project.screenshots[selectedImageIndex].src} fallbackVariant="media" className="w-full h-full object-contain p-2 md:p-6" alt={project.screenshots[selectedImageIndex].alt} />
             </motion.div>
           </motion.div>
         )}
@@ -359,11 +355,12 @@ export default function AIProjectsSection() {
                    
                    <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
                    
-                   <img 
+                   <ImageWithFallback 
                      src={project.logo} 
                      alt={project.title} 
+                     fallbackVariant="logo"
+                     fallbackClassName="w-56 h-56 rounded-3xl relative z-10"
                      className="w-56 h-56 object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.15)] group-hover:scale-110 transition-transform duration-700 relative z-10" 
-                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                    />
                    
                    {/* Live Badge */}

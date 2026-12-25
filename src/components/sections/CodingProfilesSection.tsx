@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Terminal } from 'lucide-react';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 30 },
@@ -56,7 +57,7 @@ export default function CodingProfilesSection() {
               {/* Header / Identity */}
               <div className="flex gap-4 items-center">
                 <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0">
-                  <img src={defaultPfp} alt="Arsh Verma" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={defaultPfp} alt="Arsh Verma" fallbackVariant="logo" className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold leading-tight flex items-center gap-2">Arsh Verma <span className="w-3 h-3 bg-green-500 rounded-full inline-block"></span></h3>
@@ -113,7 +114,7 @@ export default function CodingProfilesSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png" alt="LeetCode" className="w-4 h-4 object-contain opacity-80" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png" alt="LeetCode" fallbackVariant="icon" className="w-4 h-4 object-contain opacity-80" />
               LeetCode
             </p>
           </motion.div>
@@ -128,13 +129,13 @@ export default function CodingProfilesSection() {
               {/* Header / Identity */}
               <div className="flex gap-4 items-center">
                 <div className="w-16 h-16 rounded-full overflow-hidden shrink-0 border-2 border-[#2F8D46]">
-                  <img src="/socials/youtube-profile.jpeg" alt="Arsh Verma" className="w-full h-full object-cover grayscale opacity-80" />
+                  <ImageWithFallback src="/socials/youtube-profile.jpeg" alt="Arsh Verma" fallbackVariant="logo" className="w-full h-full object-cover grayscale opacity-80" />
                 </div>
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold leading-tight uppercase tracking-wide">ARSH VERMA</h3>
                   <p className="text-xs text-[#888888]">Community Member</p>
                 </div>
-                <img src="https://images.yourstory.com/cs/images/companies/119169043101580097794440231905187057223611079n-1617083628661.png" alt="GFG" className="w-8 h-8 ml-auto filter brightness-0 invert opacity-20" />
+                <ImageWithFallback src="https://images.yourstory.com/cs/images/companies/119169043101580097794440231905187057223611079n-1617083628661.png" alt="GFG" fallbackVariant="icon" className="w-8 h-8 ml-auto filter brightness-0 invert opacity-20" />
               </div>
 
               {/* Stats Panels */}
@@ -182,7 +183,7 @@ export default function CodingProfilesSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/4/43/GeeksforGeeks.svg" alt="GeeksForGeeks" className="w-4 h-4 object-contain" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/4/43/GeeksforGeeks.svg" alt="GeeksForGeeks" fallbackVariant="icon" className="w-4 h-4 object-contain" />
               GeeksForGeeks
             </p>
           </motion.div>
@@ -205,7 +206,7 @@ export default function CodingProfilesSection() {
               <div className="flex gap-4 sm:gap-6 items-center relative z-10 pt-4">
                 <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden shrink-0 border-4 border-[#20BEFF] p-1">
                   <div className="w-full h-full rounded-full overflow-hidden">
-                    <img src="/socials/instagram-profile.jpeg" alt="Arsh Verma" className="w-full h-full object-cover grayscale" />
+                    <ImageWithFallback src="/socials/instagram-profile.jpeg" alt="Arsh Verma" fallbackVariant="logo" className="w-full h-full object-cover grayscale" />
                   </div>
                 </div>
                 <div>
@@ -228,7 +229,7 @@ export default function CodingProfilesSection() {
                 
                 <div className="border border-[#eee] rounded-xl p-3 flex gap-3 items-center group-hover:border-[#ccc] transition-colors overflow-hidden">
                   <div className="w-10 h-10 rounded-full border border-[#eee] p-0.5 bg-[#f5f5f5] shrink-0">
-                    <img src="/socials/instagram-profile.jpeg" className="w-full h-full rounded-full grayscale opacity-80 object-cover" />
+                    <ImageWithFallback src="/socials/instagram-profile.jpeg" alt="Model Author" fallbackVariant="logo" className="w-full h-full rounded-full grayscale opacity-80 object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h5 className="text-sm font-bold text-[#1a73e8] truncate">REVIEW.AI</h5>
@@ -241,7 +242,7 @@ export default function CodingProfilesSection() {
 
                 <div className="border border-[#eee] rounded-xl p-3 flex gap-3 items-center group-hover:border-[#ccc] transition-colors overflow-hidden">
                   <div className="w-10 h-10 rounded-full border border-[#eee] p-0.5 bg-[#f5f5f5] shrink-0">
-                    <img src="/socials/instagram-profile.jpeg" className="w-full h-full rounded-full grayscale opacity-80 object-cover" />
+                    <ImageWithFallback src="/socials/instagram-profile.jpeg" alt="Model Author" fallbackVariant="logo" className="w-full h-full rounded-full grayscale opacity-80 object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h5 className="text-sm font-bold text-[#1a73e8] truncate">CodeLens</h5>
@@ -254,7 +255,7 @@ export default function CodingProfilesSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Kaggle_logo.png" alt="Kaggle" className="w-8 h-4 object-contain" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Kaggle_logo.png" alt="Kaggle" fallbackVariant="icon" className="w-8 h-4 object-contain" />
               Kaggle
             </p>
           </motion.div>
@@ -269,7 +270,7 @@ export default function CodingProfilesSection() {
               {/* Left Sidebar */}
               <div className="w-full sm:w-1/3 flex sm:flex-col items-center sm:items-start gap-4 border-b sm:border-b-0 sm:border-r border-[#1e293b] pb-6 sm:pb-0 sm:pr-6">
                 <div className="w-16 h-16 sm:w-full sm:h-auto sm:aspect-square rounded-full overflow-hidden border border-[#334155] relative shrink-0">
-                  <img src="/socials/hugging-face-profile.jpeg" alt="Arsh Verma" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="/socials/hugging-face-profile.jpeg" alt="Arsh Verma" fallbackVariant="logo" className="w-full h-full object-cover" />
                   <div className="absolute bottom-1 right-1 sm:bottom-2 sm:right-2 bg-[#1e293b] text-[8px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full border border-[#334155] flex items-center gap-1">
                     ❤️ 1
                   </div>
@@ -319,7 +320,7 @@ export default function CodingProfilesSection() {
                     <div className="border border-[#1e293b] bg-[#0f172a]/50 rounded-lg p-2.5 flex justify-between items-center">
                       <div className="min-w-0 pr-2">
                         <h5 className="text-[10px] font-bold text-gray-200 truncate flex items-center gap-1.5">
-                          <img src="/socials/hugging-face-profile.jpeg" className="w-3 h-3 rounded-full object-cover" />
+                          <ImageWithFallback src="/socials/hugging-face-profile.jpeg" alt="ArshVerma" fallbackVariant="icon" className="w-3 h-3 rounded-full object-cover" />
                           ArshVerma/codelens_reviewer_lora
                         </h5>
                         <p className="text-[8px] text-[#64748b] mt-0.5">Updated about 12 hours ago</p>
@@ -334,7 +335,7 @@ export default function CodingProfilesSection() {
               </div>
             </motion.a>
             <p className="flex items-center justify-center gap-2 text-[10px] text-[#111111] font-black uppercase tracking-widest shrink-0">
-              <img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="Hugging Face" className="w-4 h-4 object-contain" />
+              <ImageWithFallback src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="Hugging Face" fallbackVariant="icon" className="w-4 h-4 object-contain" />
               Hugging Face
             </p>
           </motion.div>

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { GraduationCap, Calendar, MapPin } from 'lucide-react';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 export default function EducationSection() {
   const education = [
@@ -61,7 +62,7 @@ export default function EducationSection() {
                 {/* Logo Container */}
                 <div className={`w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 shrink-0 bg-white rounded-3xl flex items-center justify-center overflow-hidden border border-[#eee] shadow-md transition-all duration-500 relative z-10 mb-6 md:mb-8 ${edu.id === 2 ? 'p-2 sm:p-3' : ''}`}>
                   <div className={`w-full h-full flex items-center justify-center ${edu.id === 1 ? 'scale-[1.8]' : 'scale-100'}`}>
-                    <img src={edu.logo} alt={edu.institution} className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500" />
+                    <ImageWithFallback src={edu.logo} alt={edu.institution} fallbackVariant="logo" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500" />
                   </div>
                 </div>
                 
