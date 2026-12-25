@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 export default function SupportSection() {
   useEffect(() => {
@@ -46,7 +47,7 @@ export default function SupportSection() {
         >
           <div className="flex items-center justify-center gap-4 md:gap-6">
             <div className="w-12 h-12 md:w-20 md:h-20 bg-[#FFDD00] rounded-2xl md:rounded-3xl shadow-md transform rotate-6 flex items-center justify-center p-2.5">
-              <img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="BMC" className="w-full h-full object-contain" />
+              <ImageWithFallback src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="BMC" fallbackVariant="icon" className="w-full h-full object-contain" />
             </div>
             Support Me
           </div>
@@ -75,14 +76,14 @@ export default function SupportSection() {
               rel="noreferrer"
               className="px-8 py-4 bg-[#FFDD00] text-[#111111] font-black rounded-full text-lg hover:scale-105 hover:shadow-[0_0_30px_rgba(255,221,0,0.4)] transition-all flex items-center gap-3"
             >
-              <img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="Buy me a coffee" className="w-6 h-6" />
+              <ImageWithFallback src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="Buy me a coffee" fallbackVariant="icon" className="w-6 h-6" />
               Support on BMC
             </a>
           </div>
 
           <div className="w-full md:w-auto flex flex-col items-center gap-6 z-10">
             <div className="bg-white p-4 md:p-6 rounded-[2rem] shadow-2xl transform hover:-rotate-2 hover:scale-105 transition-all duration-300">
-              <img src="/branding/qr-code.png" alt="Support QR Code" className="w-48 h-48 md:w-64 md:h-64 object-contain rounded-xl" />
+              <ImageWithFallback src="/branding/qr-code.png" alt="Support QR Code" fallbackVariant="media" fallbackClassName="w-48 h-48 md:w-64 md:h-64 min-h-0" className="w-48 h-48 md:w-64 md:h-64 object-contain rounded-xl" />
             </div>
             <p className="text-xs font-bold text-[#888888] uppercase tracking-widest bg-white/10 px-4 py-2 rounded-full border border-white/10">Scan to Support</p>
           </div>

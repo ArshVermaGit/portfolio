@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { GitPullRequest, Building2, BookOpen, ShieldCheck, X, ChevronLeft, ChevronRight, Trophy, ExternalLink } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { startLenis, stopLenis } from '../../utils/lenis';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -160,7 +161,7 @@ export default function OpenSourceSection() {
                     rel="noreferrer"
                     className="glassCard rounded-[2rem] p-5 shadow-sm hover:shadow-xl transition-all duration-500 group flex items-center gap-3"
                   >
-                    <img src={`https://github.com/${org.login}.png`} alt={org.name} className="w-10 h-10 rounded-full border border-[#eaeaea]" />
+                    <ImageWithFallback src={`https://github.com/${org.login}.png`} alt={org.name} fallbackVariant="logo" fallbackClassName="w-10 h-10 rounded-full border border-[#eaeaea] p-1.5" className="w-10 h-10 rounded-full border border-[#eaeaea]" />
                     <span className="text-sm font-bold text-[#111] group-hover:text-[#3DA639] transition-colors truncate">@{org.login}</span>
                   </motion.a>
                 ))}
@@ -238,7 +239,7 @@ export default function OpenSourceSection() {
             >
             <div className="flex items-center gap-6 relative z-10">
               <div className="w-16 h-16 bg-white rounded-2xl border border-[#eaeaea] shadow-sm flex items-center justify-center p-2 shrink-0 group-hover:scale-110 group-hover:border-[#3DA639]/30 transition-all duration-500">
-                <img src="/open-source/apertre-logo.svg" alt="Apertre" className="w-full h-full object-contain" />
+                <ImageWithFallback src="/open-source/apertre-logo.svg" alt="Apertre" fallbackVariant="logo" className="w-full h-full object-contain" />
               </div>
               <div>
                 <h3 className="text-xl md:text-2xl font-black text-[#111] tracking-tight mb-1 group-hover:text-[#3DA639] transition-colors">APERTRE 3.0</h3>
@@ -256,7 +257,7 @@ export default function OpenSourceSection() {
                     setModalState({ type: 'apertre', index: 0 });
                   }}
                 >
-                  <img src="/open-source/apertre-ticket.jpeg" className="h-12 md:h-16 drop-shadow-sm rounded-lg object-contain group-hover:scale-[1.03] transition-transform duration-300" alt="Apertre Ticket" />
+                  <ImageWithFallback src="/open-source/apertre-ticket.jpeg" fallbackVariant="logo" className="h-12 md:h-16 drop-shadow-sm rounded-lg object-contain group-hover:scale-[1.03] transition-transform duration-300" alt="Apertre Ticket" />
                 </div>
                 <div 
                   className="relative group bg-white/50 border border-[#eaeaea] p-2 rounded-xl hover:bg-white hover:border-[#ddd] transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer flex flex-col items-center gap-1"
@@ -266,7 +267,7 @@ export default function OpenSourceSection() {
                     setModalState({ type: 'apertre', index: 1 });
                   }}
                 >
-                  <img src="/open-source/apertre-certificate.png" className="h-12 md:h-16 drop-shadow-sm rounded-lg object-contain group-hover:scale-[1.03] transition-transform duration-300" alt="Apertre Certificate" />
+                  <ImageWithFallback src="/open-source/apertre-certificate.png" fallbackVariant="logo" className="h-12 md:h-16 drop-shadow-sm rounded-lg object-contain group-hover:scale-[1.03] transition-transform duration-300" alt="Apertre Certificate" />
                 </div>
               </div>
               <div className="hidden md:block w-px h-16 bg-gradient-to-b from-transparent via-[#ddd] to-transparent"></div>
@@ -284,7 +285,7 @@ export default function OpenSourceSection() {
             >
             <div className="flex items-center gap-6 relative z-10">
               <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-2xl border border-[#eaeaea] shadow-sm flex items-center justify-center p-2 shrink-0 group-hover:scale-110 group-hover:border-[#f97316]/30 transition-all duration-500">
-                <img src="https://gssoc.girlscript.org/icon-16.png" alt="GSSoC" className="w-full h-full object-contain" style={{ imageRendering: 'pixelated' }} />
+                <ImageWithFallback src="https://gssoc.girlscript.org/icon-16.png" alt="GSSoC" fallbackVariant="logo" className="w-full h-full object-contain" style={{ imageRendering: 'pixelated' }} />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
@@ -307,7 +308,7 @@ export default function OpenSourceSection() {
                     setModalState({ type: 'gssoc', index: 0 });
                   }}
                 >
-                  <img src="/open-source/gssoc-champion-badge.png" className="w-12 h-12 md:w-16 md:h-16 drop-shadow-sm group-hover/item:scale-105 transition-transform duration-300" alt="Champion" />
+                  <ImageWithFallback src="/open-source/gssoc-champion-badge.png" fallbackVariant="logo" className="w-12 h-12 md:w-16 md:h-16 drop-shadow-sm group-hover/item:scale-105 transition-transform duration-300" alt="Champion" />
                   <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-[#888] group-hover/item:text-[#f97316] transition-colors whitespace-nowrap">Champion</span>
                 </div>
                 <div 
@@ -318,7 +319,7 @@ export default function OpenSourceSection() {
                     setModalState({ type: 'gssoc', index: 1 });
                   }}
                 >
-                  <img src="/open-source/gssoc-legend-badge.png" className="w-12 h-12 md:w-16 md:h-16 drop-shadow-sm group-hover/item:scale-105 transition-transform duration-300" alt="Legend" />
+                  <ImageWithFallback src="/open-source/gssoc-legend-badge.png" fallbackVariant="logo" className="w-12 h-12 md:w-16 md:h-16 drop-shadow-sm group-hover/item:scale-105 transition-transform duration-300" alt="Legend" />
                   <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-[#888] group-hover/item:text-[#f97316] transition-colors whitespace-nowrap">Legend</span>
                 </div>
                 <div 
@@ -329,7 +330,7 @@ export default function OpenSourceSection() {
                     setModalState({ type: 'gssoc', index: 2 });
                   }}
                 >
-                  <img src="/open-source/GirlScript%20Top%2050%20Contributor%20Certificate.jpg" className="h-12 md:h-16 w-auto drop-shadow-sm rounded-lg object-contain group-hover/item:scale-[1.03] transition-transform duration-300" alt="Top 50 Contributor Certificate" />
+                  <ImageWithFallback src="/open-source/GirlScript%20Top%2050%20Contributor%20Certificate.jpg" fallbackVariant="logo" className="h-12 md:h-16 w-auto drop-shadow-sm rounded-lg object-contain group-hover/item:scale-[1.03] transition-transform duration-300" alt="Top 50 Contributor Certificate" />
                   <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-[#888] group-hover/item:text-[#f97316] transition-colors whitespace-nowrap">Certificate</span>
                 </div>
                 <div 
@@ -340,7 +341,7 @@ export default function OpenSourceSection() {
                     setModalState({ type: 'gssoc', index: 3 });
                   }}
                 >
-                  <img src="/open-source/GSSoC%202026%20Letter%20of%20Recognition.jpg" className="h-12 md:h-16 w-auto drop-shadow-sm rounded-lg object-contain group-hover/item:scale-[1.03] transition-transform duration-300" alt="Letter of Recognition" />
+                  <ImageWithFallback src="/open-source/GSSoC%202026%20Letter%20of%20Recognition.jpg" fallbackVariant="logo" className="h-12 md:h-16 w-auto drop-shadow-sm rounded-lg object-contain group-hover/item:scale-[1.03] transition-transform duration-300" alt="Letter of Recognition" />
                   <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-[#888] group-hover/item:text-[#f97316] transition-colors whitespace-nowrap">Recognition</span>
                 </div>
               </div>
@@ -422,9 +423,13 @@ export default function OpenSourceSection() {
                   <X className="w-5 h-5 md:w-6 md:h-6" strokeWidth={2.5} />
                 </button>
                 <div data-lenis-prevent="true" className="w-full h-full p-6 md:p-12 overflow-y-auto overscroll-contain no-scrollbar flex flex-col items-center">
-                  <img 
+                  <ImageWithFallback 
                     src={activeItem.src} 
                     alt={activeItem.alt} 
+                    fallbackVariant="certificate"
+                    fallbackTitle="Credential Unavailable"
+                    fallbackSubtitle="This credential image is not available at the moment."
+                    fallbackClassName="mb-6 md:mb-8"
                     className="w-full h-[40vh] md:h-[58vh] object-contain mb-6 md:mb-8 drop-shadow-xl rounded-xl" 
                   />
                   <h3 className="text-2xl md:text-3xl font-black tracking-tight text-[#111] mb-3 text-center">

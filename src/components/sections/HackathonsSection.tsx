@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { startLenis, stopLenis } from '../../utils/lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trophy, X, Calendar, Award, Code, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 const hackathons = [
   {
@@ -109,7 +110,7 @@ function HackathonModal({
           <X size={20} strokeWidth={3} />
         </button>
 
-        <div data-lenis-prevent="true" className="flex flex-col h-full overflow-y-auto overscroll-contain [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#ddd] [&::-webkit-scrollbar-thumb]:rounded-full text-[#111]">
+        <div data-lenis-prevent="true" className="flex flex-col h-full overflow-y-auto overscroll-contain no-scrollbar text-[#111]">
           
           <div className="px-6 py-12 md:px-16 md:py-16 flex flex-col items-center justify-center border-b border-[#eee] bg-white text-center">
              <div className="w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 mb-6 md:mb-8 relative rounded-2xl overflow-hidden shadow-sm border border-[#eee] bg-white shrink-0">
@@ -120,7 +121,7 @@ function HackathonModal({
                     </div>
                   </div>
                 )}
-                <img src={hackathon.logo} alt={hackathon.title} className="w-full h-full object-contain p-4" />
+                <ImageWithFallback src={hackathon.logo} alt={hackathon.title} fallbackVariant="logo" className="w-full h-full object-contain p-4" />
              </div>
              
              <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-4 md:mb-6">
@@ -156,7 +157,7 @@ function HackathonModal({
                  
                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 md:gap-6 mb-6 md:mb-8 relative z-10">
                     <div className="w-20 h-20 md:w-24 md:h-24 bg-white rounded-2xl p-3 md:p-4 shadow-sm border border-[#e2e8f0] flex items-center justify-center shrink-0">
-                        <img src={hackathon.project.logo} alt={hackathon.project.title} className="w-full h-full object-contain" />
+                        <ImageWithFallback src={hackathon.project.logo} alt={hackathon.project.title} fallbackVariant="logo" className="w-full h-full object-contain" />
                     </div>
                     <div>
                         <h4 className="text-xl md:text-2xl font-bold text-[#111] mb-2">{hackathon.project.title}</h4>
@@ -176,7 +177,7 @@ function HackathonModal({
                <section>
                  <h3 className="text-2xl md:text-3xl font-black text-[#111] flex items-center gap-3 mb-6 md:mb-8"><Award className="text-orange-500 w-6 h-6 md:w-7 md:h-7 shrink-0" /> Achievement & Certificate</h3>
                  <div className="bg-white p-4 md:p-6 border border-[#eee] rounded-[2rem] overflow-hidden group shadow-sm flex items-center justify-center">
-                    <img src={hackathon.certificate} alt="Hackathon Certificate" className="w-full h-auto max-h-[600px] object-contain rounded-xl hover:scale-[1.02] transition-transform duration-500" />
+                    <ImageWithFallback src={hackathon.certificate} alt="Hackathon Certificate" fallbackVariant="certificate" fallbackTitle="Certificate Unavailable" fallbackSubtitle="This hackathon certificate is not available at the moment." className="w-full h-auto max-h-[600px] object-contain rounded-xl hover:scale-[1.02] transition-transform duration-500" />
                  </div>
                </section>
 
@@ -239,9 +240,10 @@ export default function HackathonsSection() {
                      </div>
                      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
                      
-                     <img 
+                     <ImageWithFallback 
                        src={hackathon.logo} 
                        alt={hackathon.title} 
+                       fallbackVariant="logo"
                        className="w-32 h-32 object-contain rounded-2xl drop-shadow-[0_10px_30px_rgba(0,0,0,0.15)] group-hover:scale-110 transition-transform duration-700 relative z-10" 
                      />
                    </div>

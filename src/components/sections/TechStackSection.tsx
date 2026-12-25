@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Cpu } from 'lucide-react';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 const techStack = [
   {
@@ -106,7 +107,7 @@ const MarqueeRow = ({ items, reverse = false, speed = 40 }: { items: SkillItem[]
             className="flex items-center gap-4 bg-white border border-[#eee] rounded-full pr-8 pl-4 py-3 hover:-translate-y-1 hover:border-[#ddd] hover:shadow-lg transition-all duration-300 cursor-default"
           >
             <div className="w-10 h-10 bg-[#fafafa] rounded-full flex items-center justify-center border border-[#f5f5f5]">
-              <img src={skill.icon} alt={skill.name} className="w-6 h-6 object-contain" loading="lazy" />
+              <ImageWithFallback src={skill.icon} alt={skill.name} fallbackVariant="icon" className="w-6 h-6 object-contain" loading="lazy" />
             </div>
             <span className="text-[15px] font-bold tracking-tight text-[#111111]">{skill.name}</span>
           </div>

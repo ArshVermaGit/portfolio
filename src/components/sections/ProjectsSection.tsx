@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { startLenis, stopLenis } from '../../utils/lenis';
+import ImageWithFallback from '../common/ImageWithFallback';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Star, ArrowUpRight, Code, Layers, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -137,7 +138,7 @@ function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: { 
             {/* Top Section: Meta Info & Logo */}
             <div className="px-6 py-12 md:px-16 md:py-16 flex flex-col items-center justify-center border-b border-[#eee] bg-white text-center">
                <div className="w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 mb-6 md:mb-8 relative shrink-0">
-                  <img src={project.logo} alt={project.title} className="w-full h-full object-contain drop-shadow-sm" />
+                  <ImageWithFallback src={project.logo} alt={project.title} fallbackVariant="logo" className="w-full h-full object-contain drop-shadow-sm" />
                </div>
                
                <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-4 md:mb-6">
@@ -161,7 +162,7 @@ function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: { 
                    rel="noreferrer"
                    className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 bg-[#f4f4f5] text-[#111] border border-[#e4e4e7] rounded-xl font-bold flex items-center justify-center gap-3 hover:bg-[#e4e4e7] transition-all shadow-sm hover:shadow-md hover:-translate-y-1 text-base md:text-lg"
                  >
-                   <img src="https://skillicons.dev/icons?i=github" className="w-5 h-5" alt="Github" /> Repository
+                   <ImageWithFallback src="https://skillicons.dev/icons?i=github" fallbackVariant="icon" className="w-5 h-5" alt="Github" /> Repository
                  </a>
                  {data?.homepage && (
                    <a 
@@ -204,7 +205,7 @@ function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: { 
                    <div className="flex flex-wrap gap-3 md:gap-4 mb-8">
                      {project.tech.map((tech: string, i: number) => (
                        <div key={i} className="px-4 py-3 md:px-6 md:py-4 bg-[#f9f9f9] border border-[#eee] rounded-2xl flex items-center gap-3 shadow-sm">
-                         <img src={`https://skillicons.dev/icons?i=${tech}`} className="w-8 h-8 md:w-10 md:h-10 drop-shadow-sm" alt={tech} />
+                         <ImageWithFallback src={`https://skillicons.dev/icons?i=${tech}`} fallbackVariant="icon" className="w-8 h-8 md:w-10 md:h-10 drop-shadow-sm" alt={tech} />
                          <span className="font-bold text-[#111] text-base md:text-lg capitalize">{tech}</span>
                        </div>
                      ))}
@@ -252,9 +253,10 @@ function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: { 
                      <div className="flex justify-center w-full">
                        <div onClick={() => setIsImageOpen(true)} className="w-full md:w-[calc(50%-1rem)] bg-white border border-[#eee] rounded-[2rem] overflow-hidden group shadow-sm hover:shadow-md transition-shadow cursor-pointer">
                          <div className="aspect-[4/3] bg-white relative overflow-hidden flex items-center justify-center p-6 border-b border-[#eee]">
-                           <img 
+                           <ImageWithFallback 
                              src={project.screenshot} 
                              alt={`${project.title} Screenshot`} 
+                             fallbackVariant="media"
                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" 
                            />
                          </div>
@@ -292,7 +294,7 @@ function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: { 
               className="w-full max-w-5xl aspect-video glassCard border border-[#eaeaea] rounded-[2rem] shadow-2xl relative flex flex-col items-center justify-center bg-white/90 overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <img src={project.screenshot} className="w-full h-full object-contain p-2 md:p-6" alt={`${project.title} Screenshot`} />
+              <ImageWithFallback src={project.screenshot} fallbackVariant="media" className="w-full h-full object-contain p-2 md:p-6" alt={`${project.title} Screenshot`} />
             </motion.div>
           </motion.div>
         )}
@@ -341,11 +343,12 @@ function ProjectListItem({ project, onClick, idx }: { project: Project, onClick:
            
            <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
            
-           <img 
+           <ImageWithFallback 
              src={project.logo} 
              alt={project.title} 
+             fallbackVariant="logo"
+             fallbackClassName="w-32 h-32 md:w-40 md:h-40 rounded-3xl relative z-10"
              className="w-32 h-32 md:w-40 md:h-40 object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.15)] group-hover:scale-110 transition-transform duration-700 relative z-10" 
-             onError={(e) => { e.currentTarget.style.display = 'none'; }}
            />
            
            {/* Live Badge */}

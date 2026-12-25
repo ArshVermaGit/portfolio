@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Play, Calendar, X, Video, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { startLenis, stopLenis } from '../../utils/lenis';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 interface YoutubeFeed {
   url: string;
@@ -184,7 +185,7 @@ export default function YoutubeSection() {
             className="text-5xl md:text-8xl font-black tracking-tighter mb-16 text-[#111111] flex flex-col items-center justify-center text-center"
           >
             <div className="flex items-center justify-center gap-4 md:gap-6">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform rotate-3" />
+              <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" fallbackVariant="icon" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform rotate-3" />
               YouTube
             </div>
             <span className="text-xl md:text-2xl text-[#888888] font-medium tracking-tight mt-6">Sharing knowledge and tutorials.</span>
@@ -229,7 +230,7 @@ export default function YoutubeSection() {
           className="text-5xl md:text-8xl font-black tracking-tighter mb-16 text-[#111111] flex flex-col items-center justify-center text-center"
         >
           <div className="flex items-center justify-center gap-4 md:gap-6">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform rotate-3" />
+            <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" fallbackVariant="icon" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform rotate-3" />
             YouTube
           </div>
           <span className="text-xl md:text-2xl text-[#888888] font-medium tracking-tight mt-6">Sharing knowledge and tutorials.</span>
@@ -243,7 +244,7 @@ export default function YoutubeSection() {
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-4 lg:sticky lg:top-32 flex flex-col glassCard rounded-[2rem] overflow-hidden hover:shadow-xl transition-all duration-300"
+            className="lg:col-span-4 flex flex-col glassCard rounded-[2rem] overflow-hidden hover:shadow-xl transition-all duration-300"
             whileHover={{ y: -8, scale: 1.02, transition: { type: "spring", bounce: 0.5 } }}
           >
             {/* Banner Mock */}
@@ -253,12 +254,12 @@ export default function YoutubeSection() {
             
             <div className="px-8 pb-8 flex flex-col items-center -mt-12 relative z-10 text-center">
               <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white bg-white shadow-md mb-4">
-                <img src="/socials/youtube-profile.jpeg" alt="Arsh Creates" className="w-full h-full object-cover" />
+                <ImageWithFallback src="/socials/youtube-profile.jpeg" alt="Arsh Creates" fallbackVariant="logo" className="w-full h-full object-cover" />
               </div>
               
               <h3 className="text-3xl font-black text-[#111] leading-tight flex items-center justify-center gap-2 mb-1">
                 Arsh Creates
-                <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="Verified" className="w-5 h-5" />
+                <ImageWithFallback src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="Verified" fallbackVariant="icon" className="w-5 h-5" />
               </h3>
               <p className="text-sm text-[#666] font-bold uppercase tracking-wider mb-6">@ArshCreates</p>
 
@@ -325,9 +326,11 @@ export default function YoutubeSection() {
                     className="group flex flex-col sm:flex-row items-center gap-6 p-5 rounded-3xl glassCard shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 cursor-pointer"
                   >
                     <div className="relative w-full sm:w-48 xl:w-56 aspect-video rounded-2xl overflow-hidden shrink-0 shadow-sm border border-[#eee]">
-                      <img 
+                      <ImageWithFallback 
                         src={video.thumbnail} 
                         alt={video.title} 
+                        fallbackVariant="media"
+                        fallbackClassName="min-h-0"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors flex items-center justify-center">

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { startLenis, stopLenis } from '../../utils/lenis';
 import { GitPullRequest, CircleDot, Star, GitFork, BookOpen, MapPin, Calendar, Users, Trophy, X, ChevronLeft, ChevronRight, Activity, UserCheck, Code, GitCommit, Flame, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ImageWithFallback from '../common/ImageWithFallback';
 
 const badgesList = [
   { name: "Pull Shark", file: "pull-shark-default-498c279a747d.png" },
@@ -261,7 +262,7 @@ export default function GithubSection() {
             className="text-5xl md:text-8xl font-black tracking-tighter mb-16 text-[#111111] flex flex-col items-center justify-center text-center"
           >
             <div className="flex items-center justify-center gap-4 md:gap-6">
-              <img src="https://skillicons.dev/icons?i=github" alt="GitHub" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform rotate-3" />
+              <ImageWithFallback src="https://skillicons.dev/icons?i=github" alt="GitHub" fallbackVariant="icon" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform rotate-3" />
               GitHub
             </div>
             <span className="text-xl md:text-2xl text-[#888888] font-medium tracking-tight mt-6">My daily contribution graph.</span>
@@ -305,7 +306,7 @@ export default function GithubSection() {
           className="text-5xl md:text-8xl font-black tracking-tighter mb-16 text-[#111111] flex flex-col items-center justify-center text-center"
         >
           <div className="flex items-center justify-center gap-4 md:gap-6">
-            <img src="https://skillicons.dev/icons?i=github" alt="GitHub" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform rotate-3" />
+            <ImageWithFallback src="https://skillicons.dev/icons?i=github" alt="GitHub" fallbackVariant="icon" className="w-12 h-12 md:w-20 md:h-20 drop-shadow-sm transform rotate-3" />
             GitHub
           </div>
           <span className="text-xl md:text-2xl text-[#888888] font-medium tracking-tight mt-6">My daily contribution graph.</span>
@@ -322,9 +323,11 @@ export default function GithubSection() {
               className="glassCard  rounded-[2rem] p-10 shadow-sm hover:shadow-xl transition-all duration-500 text-center flex flex-col items-center"
               whileHover={{ y: -8, scale: 1.02, transition: { type: "spring", bounce: 0.5 } }}
             >
-              <img 
+              <ImageWithFallback 
                 src={data.profile.avatarUrl || "https://github.com/ArshVermaGit.png"} 
                 alt={data.profile.name || data.profile.login} 
+                fallbackVariant="logo"
+                fallbackClassName="w-36 h-36 rounded-full mb-6 border border-gray-200"
                 className="w-36 h-36 rounded-full mb-6 filter grayscale border border-gray-200"
               />
               <h3 className="text-[2rem] font-bold tracking-tight mb-1">{data.profile.name || data.profile.login}</h3>
@@ -551,9 +554,11 @@ export default function GithubSection() {
                 onClick={() => setSelectedBadgeIndex(idx)}
                 className="relative group bg-white/50 border border-[#eaeaea] p-3 rounded-2xl hover:bg-white hover:border-[#ddd] transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer"
               >
-                <img 
+                <ImageWithFallback 
                   src={`/Github/${badge.file}`} 
                   alt={badge.name} 
+                  fallbackVariant="logo"
+                  fallbackClassName="w-16 h-16 md:w-20 md:h-20"
                   className="w-16 h-16 md:w-20 md:h-20 object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
@@ -618,9 +623,11 @@ export default function GithubSection() {
                 </button>
 
                 <div data-lenis-prevent="true" className="w-full h-full p-8 md:p-10 overflow-y-auto overscroll-contain no-scrollbar flex flex-col items-center">
-                  <img 
+                  <ImageWithFallback 
                     src={`/Github/${badgesList[selectedBadgeIndex].file}`} 
                     alt={badgesList[selectedBadgeIndex].name} 
+                    fallbackVariant="media"
+                    fallbackClassName="w-32 h-32 md:w-48 md:h-48 min-h-0 mb-4 md:mb-6"
                     className="w-32 h-32 md:w-48 md:h-48 object-contain mb-4 md:mb-6 drop-shadow-xl"
                   />
                   <h3 className="text-xl md:text-2xl font-black tracking-tight text-[#111] text-center">{badgesList[selectedBadgeIndex].name}</h3>
