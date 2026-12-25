@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { GitPullRequest, Building2, BookOpen, ShieldCheck, X, ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
+import { GitPullRequest, Building2, BookOpen, ShieldCheck, X, ChevronLeft, ChevronRight, Trophy, ExternalLink } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { startLenis, stopLenis } from '../../utils/lenis';
 
@@ -21,7 +21,15 @@ const organizations = [
   { name: 'lingdojo', login: 'lingdojo' },
 ];
 
-const apertreBadges = [
+interface CredentialItem {
+  src: string;
+  alt: string;
+  title: string;
+  description: string;
+  verifyUrl?: string;
+}
+
+const apertreBadges: CredentialItem[] = [
   { 
     src: "/open-source/apertre-ticket.jpeg", 
     alt: "Apertre Ticket", 
@@ -36,7 +44,7 @@ const apertreBadges = [
   }
 ];
 
-const gssocBadges = [
+const gssocBadges: CredentialItem[] = [
   { 
     src: "/open-source/gssoc-champion-badge.png", 
     alt: "Champion", 
@@ -50,10 +58,18 @@ const gssocBadges = [
     description: "Achieved the 'Legend' status by consistently delivering top-tier pull requests and maintaining a strong commit streak."
   },
   { 
-    src: "/open-source/gssoc-top10-badge.png", 
-    alt: "Top 10", 
-    title: "GSSoC Top 10", 
-    description: "Ranked among the Top 10 contributors out of thousands of participants worldwide in GSSoC '26."
+    src: "/open-source/GirlScript%20Top%2050%20Contributor%20Certificate.jpg", 
+    alt: "Top 50 Contributor Certificate", 
+    title: "Top 50 Contributor Certificate", 
+    description: "Awarded for ranking 12th among the Top 50 Contributors on the GirlScript Summer of Code 2026 leaderboard.",
+    verifyUrl: "https://gssoc.girlscript.org/verify/GSSOC26-CON-12-EXIH"
+  },
+  { 
+    src: "/open-source/GSSoC%202026%20Letter%20of%20Recognition.jpg", 
+    alt: "GSSoC 2026 Letter of Recognition", 
+    title: "Letter of Recognition", 
+    description: "Official Letter of Recognition from GirlScript Foundation recognizing 12th rank out of 55,000+ participants in GSSoC 2026 (Open Source Track).",
+    verifyUrl: "https://gssoc.girlscript.org/verify/GSSOC26-CON-12-EXIH"
   }
 ];
 
@@ -271,45 +287,61 @@ export default function OpenSourceSection() {
                 <img src="https://gssoc.girlscript.org/icon-16.png" alt="GSSoC" className="w-full h-full object-contain" style={{ imageRendering: 'pixelated' }} />
               </div>
               <div>
-                <h3 className="text-xl md:text-2xl font-black text-[#111] tracking-tight mb-1 group-hover:text-[#f97316] transition-colors">GirlScript Summer of Code 2026</h3>
-                <p className="text-[11px] md:text-xs font-bold text-[#888] uppercase tracking-widest flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-[#f97316] inline-block"></span> Currently Working • Official Badges Earned • Open Source Contributor</p>
+                <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+                  <h3 className="text-xl md:text-2xl font-black text-[#111] tracking-tight group-hover:text-[#f97316] transition-colors">GirlScript Summer of Code 2026</h3>
+                  <span className="px-3 py-1 bg-yellow-50 text-yellow-600 rounded-full text-[10px] md:text-xs font-black tracking-widest uppercase border border-yellow-200 inline-flex items-center gap-1.5 shadow-sm">
+                    <Trophy className="w-3 h-3 md:w-3.5 md:h-3.5" /> Winner • Rank 12
+                  </span>
+                </div>
+                <p className="text-[11px] md:text-xs font-bold text-[#888] uppercase tracking-widest flex flex-wrap items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-[#f97316] inline-block shrink-0"></span> Top 50 Contributor (55,000+ Participants) • Open Source Track</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 md:gap-8 bg-white/80 px-4 py-3 md:px-5 md:py-4 rounded-[1.5rem] border border-[#eaeaea] group-hover:border-[#f97316]/20 transition-colors relative z-10 w-full md:w-auto justify-center">
-              <div className="flex flex-nowrap items-center justify-center gap-2 md:gap-4">
+            <div className="flex items-center gap-4 md:gap-8 bg-white/80 px-4 py-3 md:px-5 md:py-4 rounded-[1.5rem] border border-[#eaeaea] group-hover:border-[#f97316]/20 transition-colors relative z-10 w-full md:w-auto justify-center shrink-0">
+              <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-2 md:gap-3">
                 <div 
-                  className="relative group bg-white/50 border border-[#eaeaea] p-2 rounded-xl hover:bg-white hover:border-[#ddd] transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer flex flex-col items-center gap-1"
+                  className="relative group/item bg-white/50 border border-[#eaeaea] p-2 rounded-xl hover:bg-white hover:border-[#ddd] transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer flex flex-col items-center gap-1"
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     setModalState({ type: 'gssoc', index: 0 });
                   }}
                 >
-                  <img src="/open-source/gssoc-champion-badge.png" className="w-12 h-12 md:w-16 md:h-16 drop-shadow-sm group-hover:scale-105 transition-transform duration-300" alt="Champion" />
-                  <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-[#888] group-hover:text-[#f97316] transition-colors">Champion</span>
+                  <img src="/open-source/gssoc-champion-badge.png" className="w-12 h-12 md:w-16 md:h-16 drop-shadow-sm group-hover/item:scale-105 transition-transform duration-300" alt="Champion" />
+                  <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-[#888] group-hover/item:text-[#f97316] transition-colors whitespace-nowrap">Champion</span>
                 </div>
                 <div 
-                  className="relative group bg-white/50 border border-[#eaeaea] p-2 rounded-xl hover:bg-white hover:border-[#ddd] transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer flex flex-col items-center gap-1"
+                  className="relative group/item bg-white/50 border border-[#eaeaea] p-2 rounded-xl hover:bg-white hover:border-[#ddd] transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer flex flex-col items-center gap-1"
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     setModalState({ type: 'gssoc', index: 1 });
                   }}
                 >
-                  <img src="/open-source/gssoc-legend-badge.png" className="w-12 h-12 md:w-16 md:h-16 drop-shadow-sm group-hover:scale-105 transition-transform duration-300" alt="Legend" />
-                  <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-[#888] group-hover:text-[#f97316] transition-colors">Legend</span>
+                  <img src="/open-source/gssoc-legend-badge.png" className="w-12 h-12 md:w-16 md:h-16 drop-shadow-sm group-hover/item:scale-105 transition-transform duration-300" alt="Legend" />
+                  <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-[#888] group-hover/item:text-[#f97316] transition-colors whitespace-nowrap">Legend</span>
                 </div>
                 <div 
-                  className="relative group bg-white/50 border border-[#eaeaea] p-2 rounded-xl hover:bg-white hover:border-[#ddd] transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer flex flex-col items-center gap-1"
+                  className="relative group/item bg-white/50 border border-[#eaeaea] p-2 rounded-xl hover:bg-white hover:border-[#ddd] transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer flex flex-col items-center gap-1"
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     setModalState({ type: 'gssoc', index: 2 });
                   }}
                 >
-                  <img src="/open-source/gssoc-top10-badge.png" className="w-12 h-12 md:w-16 md:h-16 drop-shadow-sm group-hover:scale-105 transition-transform duration-300" alt="Top 10" />
-                  <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-[#888] group-hover:text-[#f97316] transition-colors">Top 10</span>
+                  <img src="/open-source/GirlScript%20Top%2050%20Contributor%20Certificate.jpg" className="h-12 md:h-16 w-auto drop-shadow-sm rounded-lg object-contain group-hover/item:scale-[1.03] transition-transform duration-300" alt="Top 50 Contributor Certificate" />
+                  <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-[#888] group-hover/item:text-[#f97316] transition-colors whitespace-nowrap">Certificate</span>
+                </div>
+                <div 
+                  className="relative group/item bg-white/50 border border-[#eaeaea] p-2 rounded-xl hover:bg-white hover:border-[#ddd] transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer flex flex-col items-center gap-1"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setModalState({ type: 'gssoc', index: 3 });
+                  }}
+                >
+                  <img src="/open-source/GSSoC%202026%20Letter%20of%20Recognition.jpg" className="h-12 md:h-16 w-auto drop-shadow-sm rounded-lg object-contain group-hover/item:scale-[1.03] transition-transform duration-300" alt="Letter of Recognition" />
+                  <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-[#888] group-hover/item:text-[#f97316] transition-colors whitespace-nowrap">Recognition</span>
                 </div>
               </div>
               <div className="hidden md:block w-px h-16 bg-gradient-to-b from-transparent via-[#ddd] to-transparent"></div>
@@ -324,11 +356,17 @@ export default function OpenSourceSection() {
       {/* Image Zoom Modal */}
       {typeof document !== 'undefined' && createPortal(
         <AnimatePresence>
-          {modalState !== null && (
+          {modalState !== null && (() => {
+            const activeList = modalState.type === 'apertre' ? apertreBadges : gssocBadges;
+            const activeItem = activeList[modalState.index];
+            if (!activeItem) return null;
+
+            return (
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              onClick={() => setModalState(null)}
               className="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-12 bg-black/80 backdrop-blur-md overscroll-none"
             >
               {/* Left Navigation */}
@@ -348,8 +386,7 @@ export default function OpenSourceSection() {
               )}
   
               {/* Right Navigation */}
-              {((modalState.type === 'apertre' && modalState.index < apertreBadges.length - 1) || 
-                (modalState.type === 'gssoc' && modalState.index < gssocBadges.length - 1)) && (
+              {modalState.index < activeList.length - 1 && (
                 <button 
                   onClick={(e) => {
                     e.stopPropagation();
@@ -372,7 +409,7 @@ export default function OpenSourceSection() {
                 exit={{ scale: 0.9, opacity: 0, y: 20 }}
                 transition={{ type: "spring", bounce: 0.3 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative bg-white rounded-[2.5rem] p-6 md:p-12 max-w-[95vw] md:max-w-5xl w-full max-h-[90vh] overflow-y-auto overscroll-contain [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#ddd] [&::-webkit-scrollbar-thumb]:rounded-full flex flex-col items-center shadow-2xl"
+                className="relative bg-white rounded-[2.5rem] max-w-[95vw] md:max-w-5xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
               >
                 <button 
                   onClick={(e) => {
@@ -384,20 +421,33 @@ export default function OpenSourceSection() {
                 >
                   <X className="w-5 h-5 md:w-6 md:h-6" strokeWidth={2.5} />
                 </button>
-                <img 
-                  src={modalState.type === 'apertre' ? apertreBadges[modalState.index].src : gssocBadges[modalState.index].src} 
-                  alt={modalState.type === 'apertre' ? apertreBadges[modalState.index].alt : gssocBadges[modalState.index].alt} 
-                  className="w-full h-[40vh] md:h-[65vh] object-contain mb-6 md:mb-8 drop-shadow-xl" 
-                />
-                <h3 className="text-2xl md:text-3xl font-black tracking-tight text-[#111] mb-3 text-center">
-                  {modalState.type === 'apertre' ? apertreBadges[modalState.index].title : gssocBadges[modalState.index].title}
-                </h3>
-                <p className="text-sm md:text-base text-[#666] text-center leading-relaxed font-medium">
-                  {modalState.type === 'apertre' ? apertreBadges[modalState.index].description : gssocBadges[modalState.index].description}
-                </p>
+                <div data-lenis-prevent="true" className="w-full h-full p-6 md:p-12 overflow-y-auto overscroll-contain no-scrollbar flex flex-col items-center">
+                  <img 
+                    src={activeItem.src} 
+                    alt={activeItem.alt} 
+                    className="w-full h-[40vh] md:h-[58vh] object-contain mb-6 md:mb-8 drop-shadow-xl rounded-xl" 
+                  />
+                  <h3 className="text-2xl md:text-3xl font-black tracking-tight text-[#111] mb-3 text-center">
+                    {activeItem.title}
+                  </h3>
+                  <p className="text-sm md:text-base text-[#666] text-center leading-relaxed font-medium max-w-2xl">
+                    {activeItem.description}
+                  </p>
+                  {activeItem.verifyUrl && (
+                    <a
+                      href={activeItem.verifyUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-[#f4f4f5] hover:bg-[#e4e4e7] text-[#111] rounded-full text-xs font-bold uppercase tracking-widest border border-[#e4e4e7] transition-all hover:-translate-y-0.5 shadow-sm"
+                    >
+                      <ShieldCheck className="w-4 h-4 text-[#f97316]" /> Verify Credential <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
               </motion.div>
             </motion.div>
-          )}
+            );
+          })()}
         </AnimatePresence>,
         document.body
       )}
