@@ -49,6 +49,16 @@ body::before {
 ::-webkit-scrollbar-thumb:hover { background: #999999; }
 ::-webkit-scrollbar-corner { background: transparent; display: none; }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 /* LIQUID GLASS NAVBAR */
 .glassContainer {
   position: relative;

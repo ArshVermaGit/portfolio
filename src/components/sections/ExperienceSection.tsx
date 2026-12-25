@@ -293,7 +293,7 @@ export default function ExperienceSection() {
                   exit={{ scale: 0.9, opacity: 0, y: 20 }}
                   transition={{ type: "spring", bounce: 0.3 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative bg-white rounded-[2.5rem] p-6 md:p-12 max-w-[95vw] md:max-w-5xl w-full max-h-[90vh] overflow-y-auto overscroll-contain [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#ddd] [&::-webkit-scrollbar-thumb]:rounded-full flex flex-col items-center shadow-2xl"
+                  className="relative bg-white rounded-[2.5rem] max-w-[95vw] md:max-w-5xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
                 >
                   <button 
                     onClick={(e) => {
@@ -305,17 +305,19 @@ export default function ExperienceSection() {
                   >
                     <X className="w-5 h-5 md:w-6 md:h-6" strokeWidth={2.5} />
                   </button>
-                  <img 
-                    src={currentCert.src} 
-                    alt={currentCert.alt} 
-                    className="w-full h-[40vh] md:h-[65vh] object-contain mb-6 md:mb-8 drop-shadow-xl" 
-                  />
-                  <h3 className="text-2xl md:text-3xl font-black tracking-tight text-[#111] mb-3 text-center">
-                    {currentCert.title}
-                  </h3>
-                  <p className="text-sm md:text-base text-[#666] text-center leading-relaxed font-medium">
-                    {currentCert.description}
-                  </p>
+                  <div data-lenis-prevent="true" className="w-full h-full p-6 md:p-12 overflow-y-auto overscroll-contain no-scrollbar flex flex-col items-center">
+                    <img 
+                      src={currentCert.src} 
+                      alt={currentCert.alt} 
+                      className="w-full h-[40vh] md:h-[58vh] object-contain mb-6 md:mb-8 drop-shadow-xl" 
+                    />
+                    <h3 className="text-2xl md:text-3xl font-black tracking-tight text-[#111] mb-3 text-center">
+                      {currentCert.title}
+                    </h3>
+                    <p className="text-sm md:text-base text-[#666] text-center leading-relaxed font-medium">
+                      {currentCert.description}
+                    </p>
+                  </div>
                 </motion.div>
               </motion.div>
             );

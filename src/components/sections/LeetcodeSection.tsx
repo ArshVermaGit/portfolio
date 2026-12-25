@@ -657,7 +657,7 @@ export default function LeetcodeSection() {
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
                 transition={{ type: "spring", bounce: 0.3 }}
-                className="relative bg-white rounded-[2rem] p-8 md:p-10 max-w-[90vw] md:max-w-sm w-full max-h-[90vh] overflow-y-auto overscroll-contain [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#ddd] [&::-webkit-scrollbar-thumb]:rounded-full flex flex-col items-center shadow-2xl"
+                className="relative bg-white rounded-[2rem] max-w-[90vw] md:max-w-sm w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
               >
                 <button 
@@ -667,12 +667,14 @@ export default function LeetcodeSection() {
                   <X className="w-5 h-5" strokeWidth={2.5} />
                 </button>
 
-                <img 
-                  src={`/Leetcode/${leetcodeBadges[selectedBadgeIndex].img}`} 
-                  alt={leetcodeBadges[selectedBadgeIndex].name} 
-                  className="w-32 h-32 md:w-48 md:h-48 object-contain mb-4 md:mb-6 drop-shadow-xl"
-                />
-                <h3 className="text-xl md:text-2xl font-black tracking-tight text-[#111] text-center">{leetcodeBadges[selectedBadgeIndex].name}</h3>
+                <div data-lenis-prevent="true" className="w-full h-full p-8 md:p-10 overflow-y-auto overscroll-contain no-scrollbar flex flex-col items-center">
+                  <img 
+                    src={`/Leetcode/${leetcodeBadges[selectedBadgeIndex].img}`} 
+                    alt={leetcodeBadges[selectedBadgeIndex].name} 
+                    className="w-32 h-32 md:w-48 md:h-48 object-contain mb-4 md:mb-6 drop-shadow-xl"
+                  />
+                  <h3 className="text-xl md:text-2xl font-black tracking-tight text-[#111] text-center">{leetcodeBadges[selectedBadgeIndex].name}</h3>
+                </div>
                 
               </motion.div>
             </motion.div>
